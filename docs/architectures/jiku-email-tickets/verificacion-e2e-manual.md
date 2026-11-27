@@ -67,7 +67,7 @@ disparo del cron (`POLL_CRON`) o, si el entorno lo permite, disparar el tick man
 - Un requisito nuevo, **en el proyecto correcto** (el que el slug del subaddress resuelve).
 - **Estado:** `analisis` (el default de creación — el conector nunca envía `state`).
 - **Título:** el asunto del mail (truncado a 255 si hiciera falta).
-- **Cuerpo:** el texto del mail, con el placeholder de la captura (`![attach:<fileId>]`) al final.
+- **Cuerpo:** el texto del mail, con el placeholder de la captura (`![file:<fileId>]`) al final.
 - **La captura adjunta y visible** — no un link roto ni un ícono de archivo genérico: la imagen debe
   renderizar en la vista del requisito.
 

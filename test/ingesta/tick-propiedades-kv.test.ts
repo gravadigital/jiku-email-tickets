@@ -1611,11 +1611,11 @@ describe('runTick — el dedup contra el hilo NO existe, y es DELIBERADO (CA-14)
       expect(comment).not.toMatch(/No se pudo subir/);
       // Los dos placeholders de los archivos que si viajaron. El prefijo `!` es SOLO para
       // imagenes (`procesar-adjuntos-mail.ts`: `mimeType.startsWith('image/')`), y estos son PDF:
-      // el placeholder correcto es `[attach:N]` sin el `!`, que es como Jiku renderiza un adjunto
+      // el placeholder correcto es `[file:N]` sin el `!`, que es como Jiku renderiza un adjunto
       // no-imagen.
-      expect(comment).toContain('[attach:20]');
-      expect(comment).toContain('[attach:21]');
-      expect(comment).not.toContain('![attach:20]');
+      expect(comment).toContain('[file:20]');
+      expect(comment).toContain('[file:21]');
+      expect(comment).not.toContain('![file:20]');
     } finally {
       await http.close();
     }

@@ -462,7 +462,7 @@ describe('runTick — dos mails identicos con los mismos adjuntos producen descr
       expect(payloads).toHaveLength(2);
 
       const normalize = (description: string): string =>
-        description.replace(/!\[attach:\d+\]/, '![attach:N]');
+        description.replace(/!\[file:\d+\]/, '![file:N]');
 
       expect(normalize(payloads[0]?.['description'] as string)).toBe(
         normalize(payloads[1]?.['description'] as string),
@@ -660,7 +660,7 @@ describe('runTick — el escenario de extremo a extremo con adjunto, sin instanc
       expect(requirementPayload['title']).toBe('No puedo ingresar al sistema');
       const description = requirementPayload['description'] as string;
       expect(description).toContain('Adjunto captura del error que me aparece.');
-      expect(description).toContain('![attach:500]');
+      expect(description).toContain('![file:500]');
 
       expect(tickLine(capture)).toMatchObject({ creados: 1 });
 

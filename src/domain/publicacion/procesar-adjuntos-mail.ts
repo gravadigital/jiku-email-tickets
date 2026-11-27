@@ -111,9 +111,15 @@ function avisarRechazoLocal(rechazo: AdjuntoRechazado, logger: Logger): string {
   return `No se pudo adjuntar ${rechazo.nombre}: no cumple la politica de archivos permitidos.`;
 }
 
-/** El placeholder de un adjunto subido, segun su MIME declarado (RF-30: "los `image/*`"). */
+/**
+ * El placeholder de un adjunto subido, segun su MIME declarado (RF-30: "los `image/*`").
+ *
+ * EL PREFIJO ES `file:` Y NO `attach:`: el numero es un id de `files`. Jiku lee `attach:N` como id
+ * de VINCULO (`attachments.id`), y las dos numeraciones se solapan — con el prefijo equivocado no
+ * hay error, se muestra el archivo de OTRO vinculo, en silencio.
+ */
 function placeholderPara(adjunto: Pick<AdjuntoAceptado, 'mimeType'>, fileId: number): string {
-  return adjunto.mimeType.startsWith('image/') ? `![attach:${String(fileId)}]` : `[attach:${String(fileId)}]`;
+  return adjunto.mimeType.startsWith('image/') ? `![file:${String(fileId)}]` : `[file:${String(fileId)}]`;
 }
 
 /**
@@ -170,8 +176,8 @@ async function procesarUnoAceptado(
       // EL RESULTADO TIENE LA MISMA FORMA QUE UN SUBIDO, Y ESO ES DELIBERADO: el reuso entra en
       // `fileIds` y en `placeholders` por EL MISMO CANAL, sin ninguna rama nueva en el acumulador
       // del `for`. Y el placeholder lo emite `placeholderPara()`, LA MISMA funcion que usa el
-      // camino del subido — por eso un reuso de un `image/*` deja `![attach:N]` y uno de un PDF
-      // deja `[attach:N]`, sin que nadie lo repita.
+      // camino del subido — por eso un reuso de un `image/*` deja `![file:N]` y uno de un PDF
+      // deja `[file:N]`, sin que nadie lo repita.
       //
       // `lookupAttachmentByChecksum()` YA LOGUEO su resultado: aca no se emite una segunda linea
       // (ADR-006: una sola linea de resultado por evento).

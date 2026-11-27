@@ -259,7 +259,7 @@ describe('publishRequirementFromMail', () => {
       RUTEO_CONFIG,
       { client: bus.client, logger: loggerFor(capture) },
       [101],
-      'No puedo entrar\nNo se pudo subir b.exe: error al subir el archivo.\n![attach:101]',
+      'No puedo entrar\nNo se pudo subir b.exe: error al subir el archivo.\n![file:101]',
       2,
     );
 

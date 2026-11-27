@@ -127,7 +127,7 @@ con el barrido de abandonados fuera del alcance del producto entero.
 - El fallo de un adjunto (permiso o `PUT`) MUST NOT cancelar el requisito: se anota el aviso y se sigue
 - La descripción MUST componerse en este orden exacto: cuerpo base → avisos de rechazo → avisos de
   fallo de subida → **placeholders al final**
-- Los placeholders MUST ser `![attach:{id}]` para `image/*` y `[attach:{id}]` para el resto
+- Los placeholders MUST ser `![file:{id}]` para `image/*` y `[file:{id}]` para el resto
 - Un requisito creado MUST NOT modificarse: no hay comando de compensación
 
 ## Consequences

@@ -10,6 +10,15 @@ tenga su sección. El detalle de cada story está en [`docs/changelog/`](docs/ch
 
 ## [Unreleased]
 
+### Fixed
+
+- **Los adjuntos de un mail ya no se muestran como el archivo de otro requisito.** El conector
+  escribía el placeholder como `![attach:{fileId}]`, y Jiku lee `attach:` como id de vínculo, no de
+  archivo: como las dos numeraciones se solapan, el ticket mostraba el adjunto de otro vínculo —a
+  veces de otro proyecto— en lugar del propio. Ahora escribe `![file:{fileId}]` / `[file:{fileId}]`.
+  Los textos ya publicados con `attach:` no se corrigen solos: hay que reemplazar el prefijo en las
+  descripciones y comentarios que escribió el conector.
+
 ## [1.0.2] - 2026-11-02
 
 ### Fixed
