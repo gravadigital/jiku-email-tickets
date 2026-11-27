@@ -20,14 +20,14 @@ describe('componerDescripcion', () => {
       cuerpoBase: 'No puedo entrar',
       avisosDeRechazo: ['No se acepto virus.exe: extension no permitida'],
       avisosDeFallo: ['No se pudo subir datos.pdf: fallo la subida'],
-      placeholders: ['![attach:101]'],
+      placeholders: ['![file:101]'],
     });
 
     expect(result).toBe(
       'No puedo entrar\n' +
         'No se acepto virus.exe: extension no permitida\n' +
         'No se pudo subir datos.pdf: fallo la subida\n' +
-        '![attach:101]',
+        '![file:101]',
     );
   });
 
@@ -47,10 +47,10 @@ describe('componerDescripcion', () => {
       cuerpoBase: 'No puedo entrar',
       avisosDeRechazo: [],
       avisosDeFallo: [],
-      placeholders: ['![attach:101]', '[attach:102]'],
+      placeholders: ['![file:101]', '[file:102]'],
     });
 
-    expect(result).toBe('No puedo entrar\n![attach:101]\n[attach:102]');
+    expect(result).toBe('No puedo entrar\n![file:101]\n[file:102]');
   });
 
   it('keeps the empty-body placeholder first, followed by a linked attachment placeholder (TS-4)', () => {
@@ -58,10 +58,10 @@ describe('componerDescripcion', () => {
       cuerpoBase: '(mail sin contenido)',
       avisosDeRechazo: [],
       avisosDeFallo: [],
-      placeholders: ['![attach:101]'],
+      placeholders: ['![file:101]'],
     });
 
-    expect(result).toBe('(mail sin contenido)\n![attach:101]');
+    expect(result).toBe('(mail sin contenido)\n![file:101]');
   });
 
   it('never leaves the result empty or notice-only when the body is empty and the only attachment is rejected (TS-5)', () => {
@@ -112,10 +112,10 @@ describe('componerDescripcion', () => {
       cuerpoBase: 'Ticket',
       avisosDeRechazo: [],
       avisosDeFallo: [],
-      placeholders: ['![attach:101]', '[attach:102]', '![attach:103]'],
+      placeholders: ['![file:101]', '[file:102]', '![file:103]'],
     });
 
-    expect(result).toBe('Ticket\n![attach:101]\n[attach:102]\n![attach:103]');
+    expect(result).toBe('Ticket\n![file:101]\n[file:102]\n![file:103]');
   });
 
   it('produces byte-for-byte identical output for two calls with the same input (TS-9)', () => {
@@ -123,7 +123,7 @@ describe('componerDescripcion', () => {
       cuerpoBase: 'Ticket',
       avisosDeRechazo: ['No se acepto a.exe: ...'],
       avisosDeFallo: ['No se pudo subir b.pdf: ...'],
-      placeholders: ['![attach:101]'],
+      placeholders: ['![file:101]'],
     };
 
     const first = componerDescripcion(input);
@@ -134,7 +134,7 @@ describe('componerDescripcion', () => {
 
   it('never truncates a 50,000-character body followed by ten placeholders (TS-10)', () => {
     const cuerpoLargo = 'a'.repeat(50_000);
-    const placeholders = Array.from({ length: 10 }, (_, i) => `![attach:${100 + i}]`);
+    const placeholders = Array.from({ length: 10 }, (_, i) => `![file:${100 + i}]`);
 
     const result = componerDescripcion({
       cuerpoBase: cuerpoLargo,

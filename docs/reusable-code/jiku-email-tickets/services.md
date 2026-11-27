@@ -1208,8 +1208,8 @@ await publishRequirementFromMail(
   `aplicarTope()` are pure and log nothing) — distinct from a `core` business rejection, which
   `requestFileUpload()` already logs at `warn` with a `code` (CA-12). Both land in the **same**
   `avisosDeRechazo` block of the description; only the log level/shape distinguishes them.
-- **Placeholder choice** is `adjunto.mimeType.startsWith('image/')` → `![attach:{id}]`, else
-  `[attach:{id}]` — the declared MIME, the same field `particionar()`/`deduplicar()` already decided
+- **Placeholder choice** is `adjunto.mimeType.startsWith('image/')` → `![file:{id}]`, else
+  `[file:{id}]` — the declared MIME, the same field `particionar()`/`deduplicar()` already decided
   on, never re-derived from the response.
 - **No array in this function retains a `Buffer`/`content` beyond the `PUT` of that one attachment**
   (CA-11): the returned result only carries ids, strings and placeholders.

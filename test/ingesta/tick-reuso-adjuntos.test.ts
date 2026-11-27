@@ -290,7 +290,7 @@ describe('runTick — la consulta de reuso de adjuntos contra el hilo (S-029)', 
     expect(comentario.fileIds).toEqual([1000]);
     // El placeholder al FINAL, en el orden que `componerDescripcion()` ya garantiza, y con `!`
     // porque el MIME es `image/png` — lo emite `placeholderPara()`, la misma funcion del subido.
-    expect(comentario.comment.trimEnd().endsWith('![attach:1000]')).toBe(true);
+    expect(comentario.comment.trimEnd().endsWith('![file:1000]')).toBe(true);
 
     const tick = capture.lines().find((line) => line['msg'] === 'tick completado');
     expect(tick).toMatchObject({ comentados: 1, creados: 0, fallidos: 0, descartados: 0 });
@@ -319,7 +319,7 @@ describe('runTick — la consulta de reuso de adjuntos contra el hilo (S-029)', 
     // del mail, ni el texto del comentario.
     expect(raw).not.toContain(ATTACHMENT_BYTES.toString('base64'));
     expect(raw).not.toContain('Te confirmo lo que preguntaste');
-    expect(raw).not.toContain('![attach:1000]');
+    expect(raw).not.toContain('![file:1000]');
     expect(raw).not.toMatch(/"content"\s*:/);
     expect(raw).not.toMatch(/"body"\s*:/);
     expect(raw).not.toMatch(/"text"\s*:/);
@@ -546,7 +546,7 @@ describe('runTick — la consulta de reuso de adjuntos contra el hilo (S-029)', 
     const comentario = responderComment.payloads()[0] as { fileIds: number[]; comment: string };
     expect(comentario.fileIds).toEqual([1000]);
     expect(comentario.comment).toContain('nuevo.pdf');
-    expect(comentario.comment.trimEnd().endsWith('![attach:1000]')).toBe(true);
+    expect(comentario.comment.trimEnd().endsWith('![file:1000]')).toBe(true);
 
     const tick = capture.lines().find((line) => line['msg'] === 'tick completado');
     expect(tick).toMatchObject({ comentados: 1, fallidos: 0 });

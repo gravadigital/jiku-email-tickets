@@ -162,7 +162,7 @@ describe('procesarAdjuntosDelMail', () => {
     );
 
     expect(resultado.fileIds).toEqual([101, 102]);
-    expect(resultado.placeholders).toEqual(['![attach:101]', '[attach:102]']);
+    expect(resultado.placeholders).toEqual(['![file:101]', '[file:102]']);
     expect(resultado.avisosDeRechazo).toEqual([]);
     expect(resultado.avisosDeFallo).toEqual([]);
   });
@@ -490,7 +490,7 @@ describe('procesarAdjuntosDelMail', () => {
       { client: bus.client, logger: loggerFor(capture) },
     );
 
-    expect(resultado.placeholders).toEqual(['![attach:601]', '[attach:602]']);
+    expect(resultado.placeholders).toEqual(['![file:601]', '[file:602]']);
   });
 
   // ==== S-029: LA CONSULTA DE REUSO CONTRA EL HILO ====
@@ -559,7 +559,7 @@ describe('procesarAdjuntosDelMail', () => {
 
       expect(resultado).toEqual({
         fileIds: [1000],
-        placeholders: ['![attach:1000]'],
+        placeholders: ['![file:1000]'],
         avisosDeRechazo: [],
         avisosDeFallo: [],
       });
@@ -585,7 +585,7 @@ describe('procesarAdjuntosDelMail', () => {
       );
 
       expect(resultado.fileIds).toEqual([2000]);
-      expect(resultado.placeholders).toEqual(['![attach:2000]']);
+      expect(resultado.placeholders).toEqual(['![file:2000]']);
       expect(resultado.avisosDeFallo).toEqual([]);
       expect(responderQuery.count()).toBe(1);
       expect(responder.count()).toBe(1);
@@ -613,7 +613,7 @@ describe('procesarAdjuntosDelMail', () => {
 
       // `!` para el `image/*` y sin `!` para el resto — lo emite `placeholderPara()`, LA MISMA
       // funcion que usa el camino del subido, y por eso no hay rama nueva que mantener.
-      expect(resultado.placeholders).toEqual(['![attach:1000]', '[attach:1001]']);
+      expect(resultado.placeholders).toEqual(['![file:1000]', '[file:1001]']);
       expect(resultado.fileIds).toEqual([1000, 1001]);
       expect(responderQuery.count()).toBe(2);
     });
@@ -664,7 +664,7 @@ describe('procesarAdjuntosDelMail', () => {
       // UNA, no dos. Es CA-4 y no requiere codigo nuevo: `procesarAdjuntos()` corre antes del `for`.
       expect(responderQuery.count()).toBe(1);
       expect(resultado.fileIds).toEqual([1000]);
-      expect(resultado.placeholders).toEqual(['![attach:1000]']);
+      expect(resultado.placeholders).toEqual(['![file:1000]']);
       // Y el colapsado NO deja aviso ni placeholder (ADR-003).
       expect(resultado.avisosDeRechazo).toEqual([]);
       expect(resultado.avisosDeFallo).toEqual([]);
@@ -769,7 +769,7 @@ describe('procesarAdjuntosDelMail', () => {
       expect(resultado.avisosDeFallo).toHaveLength(1);
       expect(resultado.avisosDeFallo[0]).toContain('captura.png');
       expect(resultado.fileIds).toEqual([5100]);
-      expect(resultado.placeholders).toEqual(['[attach:5100]']);
+      expect(resultado.placeholders).toEqual(['[file:5100]']);
       // Un solo permiso: el del que no lanzo.
       expect(responder.count()).toBe(1);
     });
