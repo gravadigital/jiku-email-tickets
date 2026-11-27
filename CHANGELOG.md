@@ -10,6 +10,8 @@ tenga su sección. El detalle de cada story está en [`docs/changelog/`](docs/ch
 
 ## [Unreleased]
 
+## [1.0.3] - 2026-11-27
+
 ### Fixed
 
 - **Los adjuntos de un mail ya no se muestran como el archivo de otro requisito.** El conector
